@@ -1,0 +1,11 @@
+{
+  "nazwa": {
+    "message": "SideFlip: Shortless YouTube"
+  },
+  "opis": {
+    "message": "Flip YouTube's suggested videos column to the left or right, hide Shorts everywhere, push the column to the screen edge, dim it for night viewing and scroll it separately from the video."
+  },
+  "tytul": {
+    "message": "Flip the suggestions panel to the other side"
+  }
+}

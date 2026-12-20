@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="ikony/lewo-32.png" alt="" id="logo">
+    <h1>SideFlip</h1>
+  </header>
+
+  <section>
+    <div class="wiersz">
+      <span data-t="strona"></span>
+      <div class="segment" role="group">
+        <button type="button" id="naLewo" data-t="lewo"></button>
+        <button type="button" id="naPrawo" data-t="prawo"></button>
+      </div>
+    </div>
+    <label class="wiersz"><span><span data-t="przewijanaLista"></span><small data-t="przewijanaListaOpis"></small></span><input type="checkbox" class="przel" id="przewijanaLista"></label>
+    <label class="wiersz"><span><span data-t="przewijaneKomentarze"></span><small data-t="przewijaneKomentarzeOpis"></small></span><input type="checkbox" class="przel" id="przewijaneKomentarze"></label>
+    <label class="wiersz"><span data-t="bezShorts"></span><input type="checkbox" class="przel" id="bezShorts"></label>
+    <label class="wiersz"><span><span data-t="bezObejrzanych"></span><small data-t="bezObejrzanychOpis"></small></span><input type="checkbox" class="przel" id="bezObejrzanych"></label>
+    <label class="wiersz"><span data-t="krawedz"></span><input type="checkbox" class="przel" id="krawedz"></label>
+    <label class="wiersz"><span data-t="zwiniete"></span><input type="checkbox" class="przel" id="zwiniete"></label>
+  </section>
+
+  <section>
+    <h2 data-t="hPrzyciemnianie"></h2>
+    <label class="wiersz"><span data-t="ciemno"></span><input type="checkbox" class="przel" id="ciemno"></label>
+    <div class="wiersz kolumna">
+      <div class="etykieta"><span data-t="sila"></span><output id="silaWartosc"></output></div>
+      <input type="range" id="sila" min="10" max="90" step="5">
+    </div>
+    <label class="wiersz"><span data-t="jasnoPodKursorem"></span><input type="checkbox" class="przel" id="jasnoPodKursorem"></label>
+  </section>
+
+  <section>
+    <h2 data-t="hNoc"></h2>
+    <label class="wiersz"><span data-t="autoNoc"></span><input type="checkbox" class="przel" id="autoNoc"></label>
+    <div class="wiersz godziny" id="godziny">
+      <span data-t="od"></span><input type="time" id="nocOd">
+      <span data-t="do"></span><input type="time" id="nocDo">
+    </div>
+  </section>
+
+  <footer data-t="skrot"></footer>
+
+  <script src="ustawienia.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

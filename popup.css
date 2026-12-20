@@ -1,0 +1,117 @@
+:root {
+  --tlo: #ffffff;
+  --tlo2: #f2f2f2;
+  --tekst: #0f0f0f;
+  --tekst2: #606060;
+  --linia: #e5e5e5;
+  --akcent: #ff0033;
+  --suwak-tlo: #c8c8c8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tlo: #212121;
+    --tlo2: #303030;
+    --tekst: #f1f1f1;
+    --tekst2: #aaaaaa;
+    --linia: #3a3a3a;
+    --suwak-tlo: #555555;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 340px;
+  padding: 12px 16px 10px;
+  background: var(--tlo);
+  color: var(--tekst);
+  font: 13px/1.4 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+header img { width: 24px; height: 24px; }
+h1 { font-size: 16px; margin: 0; font-weight: 600; }
+h2 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tekst2);
+  margin: 0 0 4px;
+}
+section { padding: 6px 0; border-bottom: 1px solid var(--linia); }
+section:last-of-type { border-bottom: none; }
+
+.wiersz {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 29px;
+  cursor: default;
+}
+label.wiersz { cursor: pointer; }
+.kolumna { flex-direction: column; align-items: stretch; gap: 2px; padding: 4px 0; }
+.etykieta { display: flex; justify-content: space-between; }
+output { color: var(--tekst2); font-variant-numeric: tabular-nums; }
+
+/* przełącznik */
+input.przel {
+  appearance: none;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--suwak-tlo);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+input.przel::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+input.przel:checked { background: var(--akcent); }
+input.przel:checked::after { transform: translateX(14px); }
+input.przel:focus-visible { outline: 2px solid var(--akcent); outline-offset: 2px; }
+
+/* lewo / prawo */
+.segment { display: flex; background: var(--tlo2); border-radius: 8px; padding: 2px; }
+.segment button {
+  border: none;
+  background: transparent;
+  color: var(--tekst);
+  font: inherit;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.segment button[aria-pressed="true"] { background: var(--akcent); color: #fff; }
+
+input[type="range"] { width: 100%; accent-color: var(--akcent); margin: 0; }
+
+.godziny { justify-content: flex-start; gap: 6px; }
+.godziny input {
+  font: inherit;
+  color: var(--tekst);
+  background: var(--tlo2);
+  border: 1px solid var(--linia);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.wylaczone { opacity: 0.45; pointer-events: none; }
+
+footer { color: var(--tekst2); font-size: 11px; padding-top: 8px; border-top: 1px solid var(--linia); }
+small { display: block; color: var(--tekst2); font-size: 11px; line-height: 1.3; }
+
+/* ustawienia otwarte w osobnej karcie (z koła zębatego na stronie) */
+html.karta { background: var(--tlo2); }
+html.karta body { margin: 40px auto; border: 1px solid var(--linia); border-radius: 12px; padding: 16px 20px 12px; }

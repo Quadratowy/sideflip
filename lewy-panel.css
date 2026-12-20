@@ -1,0 +1,161 @@
+/* Zamiana kolejności kolumn: proponowane po lewej, film po prawej */
+html[data-yt-lewy-panel] ytd-watch-flexy #columns.ytd-watch-flexy {
+  flex-direction: row-reverse !important;
+}
+
+/* Odstępy po zamianie stron */
+html[data-yt-lewy-panel] ytd-watch-flexy #secondary.ytd-watch-flexy {
+  padding-right: 0 !important;
+  padding-left: var(--ytd-margin-6x, 24px) !important;
+}
+
+html[data-yt-lewy-panel] ytd-watch-flexy #primary.ytd-watch-flexy {
+  margin-left: var(--ytd-margin-6x, 24px) !important;
+  margin-right: 0 !important;
+  padding-right: var(--ytd-margin-6x, 24px) !important;
+}
+
+/* Przyciemnienie (siła z ustawień) i odstęp – przesunięcie kolumny do krawędzi ekranu */
+ytd-watch-flexy #secondary.ytd-watch-flexy {
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+ytd-watch-flexy #below {
+  transition: filter 0.25s ease;
+}
+/* przyciemniana jest kolumna z proponowanymi oraz wszystko pod filmem
+   (tytuł, kanał, przyciski, opis, komentarze) – sam film nie */
+html[data-yt-lp-ciemno] ytd-watch-flexy #secondary.ytd-watch-flexy,
+html[data-yt-lp-ciemno] ytd-watch-flexy #below {
+  filter: brightness(var(--yt-lp-jasnosc, 0.4));
+}
+/* opcja: rozjaśniaj przyciemnione miejsce pod kursorem */
+html[data-yt-lp-ciemno][data-yt-lp-jasno-pod-kursorem] ytd-watch-flexy #secondary.ytd-watch-flexy:hover,
+html[data-yt-lp-ciemno][data-yt-lp-jasno-pod-kursorem] ytd-watch-flexy #below:hover {
+  filter: none;
+}
+html[data-yt-lp-krawedz] ytd-watch-flexy #secondary.ytd-watch-flexy {
+  transform: translateX(var(--yt-lp-przesuniecie, 0px));
+}
+
+/* Przyciski na stronie (w górnym pasku, nad kolumną z proponowanymi) */
+#yt-lewy-panel-przyciski {
+  position: fixed;
+  z-index: 2100;
+  display: flex;
+  gap: 8px;
+}
+#yt-lewy-panel-przyciski[hidden] { display: none !important; }
+#yt-lewy-panel-przyciski .yt-lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 18px;
+  background: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 36px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+#yt-lewy-panel-przyciski .yt-lp-btn:hover {
+  background: var(--yt-spec-button-chip-background-hover, rgba(255, 255, 255, 0.2));
+}
+#yt-lewy-panel-przyciski.yt-lp-kompakt .yt-lp-btn,
+#yt-lewy-panel-przyciski .yt-lp-btn.yt-lp-zwin,
+#yt-lewy-panel-przyciski .yt-lp-btn.yt-lp-ikona { padding: 0 8px; width: 36px; justify-content: center; }
+#yt-lewy-panel-przyciski.yt-lp-zwiniete .yt-lp-btn:not(.yt-lp-zwin) { display: none; }
+#yt-lewy-panel-przyciski.yt-lp-zwiniete .yt-lp-zwin { opacity: 0.6; }
+#yt-lewy-panel-przyciski.yt-lp-zwiniete .yt-lp-zwin:hover { opacity: 1; }
+#yt-lewy-panel-przyciski.yt-lp-kompakt .yt-lp-tekst { display: none; }
+
+/* Własne przewijanie kolumny z proponowanymi: kółko nad listą przewija tylko listę,
+   film zostaje w miejscu; lista jest przyklejona pod górnym paskiem */
+html[data-yt-lp-przew-lista] ytd-watch-flexy #secondary.ytd-watch-flexy {
+  position: sticky !important;
+  top: var(--ytd-masthead-height, 56px) !important;
+  align-self: flex-start !important;
+  box-sizing: border-box !important;
+  max-height: calc(100vh - var(--ytd-masthead-height, 56px)) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+}
+
+/* Ukrywanie Shorts na całym YouTube (proponowane, strona główna, wyszukiwanie, subskrypcje, menu) */
+html[data-yt-lp-bez-shorts] :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+  ytd-item-section-renderer:has(> #contents > ytd-reel-shelf-renderer:only-child),
+  ytm-shorts-lockup-view-model,
+  ytm-shorts-lockup-view-model-v2,
+  ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+  yt-lockup-view-model:has(a[href^="/shorts/"]),
+  ytd-guide-entry-renderer:has(a[href="/shorts"], a[href^="/shorts/"], a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer:has(a[href="/shorts"], a[href^="/shorts/"]),
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+  yt-tab-shape[tab-title="Shorts"]
+) {
+  display: none !important;
+}
+
+/* Ukrywanie obejrzanych filmów (z paskiem postępu na miniaturze) – opcja w ustawieniach.
+   Nie działa w historii i na playlistach. */
+html[data-yt-lp-bez-obejrzanych]:not([data-yt-lp-pokaz-obejrzane]) :is(
+  ytd-compact-video-renderer,
+  ytd-video-renderer,
+  ytd-grid-video-renderer,
+  ytd-rich-item-renderer,
+  yt-lockup-view-model
+):has(
+  ytd-thumbnail-overlay-resume-playback-renderer,
+  yt-thumbnail-overlay-progress-bar-view-model,
+  .ytThumbnailOverlayProgressBarHost
+) {
+  display: none !important;
+}
+
+/* Przy odstępie: bez wewnętrznego marginesu od strony krawędzi ekranu,
+   żeby kolumna nie wychodziła poza okno (poziomy pasek przewijania) */
+html[data-yt-lp-krawedz][data-yt-lewy-panel] ytd-watch-flexy #secondary.ytd-watch-flexy {
+  padding-left: 0 !important;
+}
+html[data-yt-lp-krawedz]:not([data-yt-lewy-panel]) ytd-watch-flexy #secondary.ytd-watch-flexy {
+  padding-right: 0 !important;
+}
+
+/* Poświata trybu kinowego YouTube (Ambient mode) jest szersza niż odtwarzacz.
+   Gdy film stoi przy prawej krawędzi, wystawała poza okno i dawała poziomy pasek
+   przewijania. "clip" obcina ją na krawędzi strony, nie tworząc przewijanego
+   kontenera (lista proponowanych dalej jest przyklejona i przewija się osobno). */
+ytd-watch-flexy {
+  overflow-x: clip !important;
+}
+
+/* Przewijany obszar pod filmem (domyślnie włączone): tytuł, kanał, opis i komentarze
+   przewijają się w swoim obszarze, lista proponowanych sięga do dołu okna,
+   a strona z filmem stoi w miejscu */
+html[data-yt-lp-przew-kom][data-yt-lp-przew-lista] ytd-watch-flexy:not([fullscreen]) #secondary.ytd-watch-flexy {
+  max-height: var(--yt-lp-wys-lista, calc(100vh - var(--ytd-masthead-height, 56px))) !important;
+}
+html[data-yt-lp-przew-kom] ytd-watch-flexy:not([fullscreen]) #below {
+  box-sizing: border-box !important;
+  max-height: var(--yt-lp-wys-pod, 60vh) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+}

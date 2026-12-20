@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_nazwa__",
+  "version": "3.0",
+  "description": "__MSG_opis__",
+  "author": "Quadrat",
+  "homepage_url": "https://github.com/Quadratowy/sideflip",
+  "default_locale": "en",
+  "icons": {
+    "48": "ikony/lewo-48.png",
+    "96": "ikony/lewo-96.png",
+    "128": "ikony/lewo-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sideflip@quadrat",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "scripts": [
+      "ustawienia.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "SideFlip",
+    "default_icon": {
+      "16": "ikony/lewo-16.png",
+      "32": "ikony/lewo-32.png",
+      "48": "ikony/lewo-48.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "popup.html#karta",
+    "open_in_tab": true
+  },
+  "commands": {
+    "przelacz-strone": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "__MSG_tytul__"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "css": [
+        "lewy-panel.css"
+      ],
+      "js": [
+        "ustawienia.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

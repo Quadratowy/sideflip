@@ -1,0 +1,11 @@
+{
+  "nazwa": {
+    "message": "SideFlip: Shortless YouTube"
+  },
+  "opis": {
+    "message": "Przenosi kolumnę z proponowanymi filmami na YouTube na lewą lub prawą stronę, ukrywa Shorts, dosuwa kolumnę do krawędzi ekranu, przyciemnia ją do oglądania nocą i pozwala przewijać ją osobno od filmu."
+  },
+  "tytul": {
+    "message": "Przerzuć panel proponowanych na drugą stronę"
+  }
+}
